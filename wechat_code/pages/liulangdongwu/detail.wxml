@@ -1,0 +1,176 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#ffffff'   indicator-active-color="#ff746d"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+<view class="price-box">
+<view  wx:if="{{islike}}" class="iconfont icon-likefill2  storeUp"  bind:tap="cancelLikeTap"></view>
+<view wx:else="" class="iconfont   icon-likeline1 cancel-storeUp"   bind:tap="likeTap"></view>
+</view>
+
+<view class="detail-item-box" >
+<view class="detail-item-label">动物名称：</view>
+<view class="detail-item-text">{{detailList.dongwumingcheng}}</view>
+</view>
+<view class="detail-detail-img-box">
+<view class="detail-item-label">照片：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.zhaopian}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+    <!-- ${column.loginUser}, dongwuzhonglei,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">动物种类：</view>
+<view class="detail-item-text">{{detailList.dongwuzhonglei}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, xingbie,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">性别：</view>
+<view class="detail-item-text">{{detailList.xingbie}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, nianling,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">年龄：</view>
+<view class="detail-item-text">{{detailList.nianling}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, jingshenzhuangtai,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">精神状态：</view>
+<view class="detail-item-text">{{detailList.jingshenzhuangtai}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shentizhuangkuang,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">身体状况：</view>
+<view class="detail-item-text">{{detailList.shentizhuangkuang}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shifoujiankang,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">是否健康：</view>
+<view class="detail-item-text">{{detailList.shifoujiankang}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, faxiandidian,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">发现地点：</view>
+<view class="detail-item-text">{{detailList.faxiandidian}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, faxianshijian,日-->
+<view class="detail-item-box" >
+<view class="detail-item-label">发现时间：</view>
+<view class="detail-item-text">{{detailList.faxianshijian}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">领养状态：</view>
+<view class="detail-item-text">{{detailList.lingyangzhuangtai}}</view>
+</view>
+    <!-- ${column.loginUser}, storeupnum,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">收藏数量：</view>
+<view class="detail-item-text">{{detailList.storeupnum}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">最近点击时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+
+
+
+
+
+
+
+<view class="textarea-box">
+<view class="textarea-label">动物详情</view>
+<view class="textarea-text">
+    <rich-text nodes="{{detailList.dongwuxiangqing}}"></rich-text>
+</view>
+</view>
+
+
+<view class="commment-box">
+<view class="commment-header">
+<view class="commment-title">评论</view>
+<view class="comment-add-box" bind:tap="addCommentap">
+            <view class="comment-add-icon" class="iconfont icon-xinzeng5"></view>
+    <view class="comment-add-text">添加评论</view>
+</view>
+</view>
+<view class="commment-item" wx:for="{{commmentList}}" wx:key="index">
+<view class="comment-item-user">
+    <image class="item-avatar" src="{{baseURL+item.avatarurl}}" mode="aspectFit" />
+    <view class="item-nickname">{{item.nickname}}</view>
+</view>
+<view :style='{"margin":"8rpx 0 8rpx 0","lineHeight":"48rpx","fontSize":"28rpx","color":"#666666","textIndent":"2em"}' class="text-gray text-content text-df">
+    </view>
+<view class="commment-item-box">
+    <rich-text nodes="{{item.content}}" />
+</view>
+<view class="commment-time">{{item.addtime}}</view>
+</view>
+</view>
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+<button  class="common-btn"  wx:if="{{dongwulingyangShow}}"
+     data-info="dongwulingyang,'','lingyangzhuangtai','已领养',lingyangzhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+领养申请
+</button>
+    <button  class="common-btn"  wx:if="{{!dongwulingyangShow}}"
+             data-info="dongwulingyang,'','lingyangzhuangtai','已领养',lingyangzhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+        领养申请
+    </button>
+
+
+    
+
+
+</view>
+
+</view>
+</view>

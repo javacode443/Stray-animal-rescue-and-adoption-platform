@@ -1,0 +1,145 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+
+    <view class="item-box">
+        <view class="item-label">动物名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.dongwumingcheng==true}}"  placeholder="动物名称" model:value="{{dongwumingcheng}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadzhaopian">
+    <view   class="item-label">照片</view>
+    <image  src="{{zhaopianPath?zhaopianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+<view class="item-label" >动物种类</view>
+<picker   class="down-item-picker"     bindchange="dongwuzhongleiChange" value="{{dongwuzhongleiIndex}}"  range="{{dongwuzhongleiList}}">
+    <view class="down-item-picker-text">
+        {{dongwuzhongleiIndex||dongwuzhongleiIndex==0?dongwuzhongleiList[dongwuzhongleiIndex]:"请选择动物种类"}}
+    </view>
+</picker>
+</view>
+<view class="item-box">
+<view class="item-label" >性别</view>
+<picker   class="down-item-picker"     bindchange="xingbieChange" value="{{xingbieIndex}}"  range="{{xingbieList}}">
+    <view class="down-item-picker-text">
+        {{xingbieIndex||xingbieIndex==0?xingbieList[xingbieIndex]:"请选择性别"}}
+    </view>
+</picker>
+</view>
+
+    <view class="item-box">
+        <view class="item-label">年龄</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.nianling==true}}"  placeholder="年龄" model:value="{{nianling}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">精神状态</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jingshenzhuangtai==true}}"  placeholder="精神状态" model:value="{{jingshenzhuangtai}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">身体状况</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shentizhuangkuang==true}}"  placeholder="身体状况" model:value="{{shentizhuangkuang}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">是否健康</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shifoujiankang==true}}"  placeholder="是否健康" model:value="{{shifoujiankang}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">发现地点</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.faxiandidian==true}}"  placeholder="发现地点" model:value="{{faxiandidian}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">发现时间</view>
+        <picker   class="down-item-picker"    mode="date" value="{{faxianshijian}}"  bindchange="faxianshijianChange" >
+            <view class="down-item-picker-text">  {{faxianshijian}}</view>
+        </picker>
+    </view>
+
+    <com-edit></com-edit>
+<view class="item-box">
+<view class="item-label" >领养状态</view>
+<picker   class="down-item-picker"     bindchange="lingyangzhuangtaiChange" value="{{lingyangzhuangtaiIndex}}"  range="{{lingyangzhuangtaiList}}">
+    <view class="down-item-picker-text">
+        {{lingyangzhuangtaiIndex||lingyangzhuangtaiIndex==0?lingyangzhuangtaiList[lingyangzhuangtaiIndex]:"请选择领养状态"}}
+    </view>
+</picker>
+</view>
+
+    <view class="item-box">
+        <view class="item-label">收藏数量</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.storeupnum==true}}"  placeholder="收藏数量" model:value="{{storeupnum}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
